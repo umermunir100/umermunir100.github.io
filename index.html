@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Umer Munir — iOS Developer</title>
+<style>
+  :root{
+    --bg: #0E1116;
+    --panel: #161B22;
+    --panel-hi: #1D2430;
+    --text: #ECEFF3;
+    --muted: #8992A0;
+    --line: #262D38;
+    --accent: #4C8DFF;     /* swift-blue */
+    --accent-2: #FF7A50;   /* warm highlight, used sparingly */
+    --mono: 'SF Mono','JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,17,22,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px;}
+  .brand{font-family:var(--mono); font-size:14px; color:var(--muted); letter-spacing:0.02em;}
+  .brand b{color:var(--text);}
+  .navlinks{display:flex; gap:22px; font-size:14px;}
+  .navlinks a{text-decoration:none; color:var(--muted); transition:color .15s;}
+  .navlinks a:hover{color:var(--text);}
+
+  /* ---------- HERO : iOS home screen ---------- */
+  header.hero{padding:72px 0 56px; border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid; grid-template-columns:1fr 300px; gap:56px; align-items:center;}
+  @media (max-width:760px){ .hero-grid{grid-template-columns:1fr; gap:40px;} }
+
+  .eyebrow{font-family:var(--mono); font-size:13px; color:var(--accent); letter-spacing:0.06em; margin-bottom:14px;}
+  h1.name{font-size:44px; margin:0 0 10px; font-weight:700; letter-spacing:-0.02em;}
+  .role{font-size:19px; color:var(--muted); margin:0 0 22px; max-width:46ch;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:10px 18px; font-size:14px; color:var(--muted); margin-bottom:28px;}
+  .hero-meta span{display:flex; align-items:center; gap:6px;}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--sans); font-size:14px; font-weight:600;
+    padding:11px 18px; border-radius:10px; text-decoration:none;
+    border:1px solid var(--line); transition:all .15s;
+  }
+  .btn-primary{background:var(--accent); color:#06111f; border-color:var(--accent);}
+  .btn-primary:hover{filter:brightness(1.08);}
+  .btn-ghost{color:var(--text); background:transparent;}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* Phone mockup = home screen of "apps" (projects) */
+  .phone{
+    width:260px; height:520px; margin:0 auto;
+    background:#000; border-radius:44px; padding:14px;
+    border:1px solid #2A3140;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+    position:relative;
+  }
+  .notch{
+    position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    width:90px; height:18px; background:#000; border-radius:10px; z-index:5;
+  }
+  .screen{
+    width:100%; height:100%; border-radius:32px;
+    background:linear-gradient(160deg,#1a2233,#0d1119 60%);
+    padding:34px 14px 14px;
+    display:flex; flex-direction:column;
+  }
+  .statusrow{display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; color:#aab4c4; padding:0 6px 18px;}
+  .appgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px 12px; flex:1;}
+  .app{display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none;}
+  .app-icon{
+    width:52px; height:52px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; color:#fff;
+  }
+  .app-label{font-size:9.5px; color:#cfd6e2; text-align:center; font-family:var(--sans);}
+  .dock{
+    margin-top:auto; background:rgba(255,255,255,0.06); border-radius:20px;
+    padding:10px; display:flex; justify-content:space-around;
+  }
+  .dock .app-icon{width:44px; height:44px; font-size:17px;}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:34px;}
+  .sec-num{font-family:var(--mono); color:var(--accent); font-size:14px;}
+  h2{font-size:24px; margin:0; letter-spacing:-0.01em;}
+
+  /* about */
+  .about-text{max-width:70ch; color:#C7CCD6; font-size:16px;}
+  .about-text p{margin:0 0 16px;}
+  .stack-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;}
+  .chip{
+    font-family:var(--mono); font-size:12.5px; color:var(--accent);
+    background:rgba(76,141,255,0.1); border:1px solid rgba(76,141,255,0.25);
+    padding:5px 11px; border-radius:7px;
+  }
+
+  /* experience timeline */
+  .job{display:grid; grid-template-columns:150px 1fr; gap:24px; padding:24px 0; border-top:1px solid var(--line);}
+  .job:first-of-type{border-top:none; padding-top:0;}
+  @media (max-width:640px){ .job{grid-template-columns:1fr; gap:6px;} }
+  .job-date{font-family:var(--mono); font-size:12.5px; color:var(--muted); padding-top:3px;}
+  .job-title{font-size:17px; font-weight:600; margin:0 0 4px;}
+  .job-co{color:var(--accent); font-size:14px; margin:0 0 12px;}
+  .job ul{margin:0; padding-left:18px; color:#C7CCD6; font-size:14.5px;}
+  .job li{margin-bottom:6px;}
+
+  /* projects as app cards */
+  .projects{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:760px){ .projects{grid-template-columns:1fr;} }
+  .pcard{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:22px; display:flex; flex-direction:column; gap:12px;
+    transition:transform .18s, border-color .18s;
+  }
+  .pcard:hover{transform:translateY(-3px); border-color:var(--accent);}
+  .pcard-icon{
+    width:48px; height:48px; border-radius:13px;
+    display:flex; align-items:center; justify-content:center; font-size:20px; color:#fff;
+  }
+  .pcard h3{font-size:16px; margin:0;}
+  .pcard p{font-size:13.5px; color:var(--muted); margin:0; flex:1;}
+  .pcard .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .tag{font-family:var(--mono); font-size:11px; color:var(--muted); border:1px solid var(--line); padding:3px 8px; border-radius:6px;}
+
+  /* skills */
+  .skill-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media (max-width:640px){ .skill-cols{grid-template-columns:1fr;} }
+  .skill-cols h4{font-family:var(--mono); font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 12px;}
+  .skill-cols ul{list-style:none; margin:0; padding:0; font-size:14.5px; color:#C7CCD6;}
+  .skill-cols li{padding:6px 0; border-top:1px solid var(--line);}
+  .skill-cols li:first-child{border-top:none;}
+
+  /* education + contact */
+  .edu{font-size:15px; color:#C7CCD6;}
+  .edu b{color:var(--text);}
+  footer{padding:48px 0 72px;}
+  .contact-grid{display:flex; flex-wrap:wrap; gap:14px;}
+  .contact-card{
+    flex:1; min-width:180px; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:16px 18px; text-decoration:none;
+  }
+  .contact-card .k{font-family:var(--mono); font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;}
+  .contact-card .v{font-size:14.5px; color:var(--text);}
+  .foot-note{margin-top:40px; font-size:12.5px; color:var(--muted); text-align:center;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><b>Umer</b>.munir</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">// iOS_DEVELOPER.swift</div>
+      <h1 class="name">Muhammad Umer Munir</h1>
+      <p class="role">Building native iOS apps with SwiftUI &amp; UIKit, and cross-platform apps with Flutter. Real-time features, clean architecture, apps that hold up under real users.</p>
+      <div class="hero-meta">
+        <span><span class="dot"></span>Lahore, Pakistan</span>
+        <span><span class="dot"></span>2+ years experience</span>
+        <span><span class="dot"></span>Open to opportunities</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:umermunir100@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/umer-munir-523854237" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="statusrow"><span>9:41</span><span>●●●●</span></div>
+        <div class="appgrid">
+          <a class="app" href="#experience">
+            <div class="app-icon" style="background:#4C8DFF;">💼</div>
+            <div class="app-label">Experience</div>
+          </a>
+          <a class="app" href="#projects">
+            <div class="app-icon" style="background:#FF7A50;">📱</div>
+            <div class="app-label">Projects</div>
+          </a>
+          <a class="app" href="#skills">
+            <div class="app-icon" style="background:#3ECF8E;">🛠️</div>
+            <div class="app-label">Skills</div>
+          </a>
+          <a class="app" href="#about">
+            <div class="app-icon" style="background:#B084F5;">👤</div>
+            <div class="app-label">About</div>
+          </a>
+          <a class="app" href="#education">
+            <div class="app-icon" style="background:#F5B942;">🎓</div>
+            <div class="app-label">Education</div>
+          </a>
+          <a class="app" href="#contact">
+            <div class="app-icon" style="background:#FF5C7A;">✉️</div>
+            <div class="app-label">Contact</div>
+          </a>
+        </div>
+        <div class="dock">
+          <a class="app-icon" style="background:#4C8DFF;" href="tel:+923236698625">📞</a>
+          <a class="app-icon" style="background:#000;border:1px solid #333;" href="https://github.com" target="_blank" rel="noopener">🐙</a>
+          <a class="app-icon" style="background:#333;" href="https://linkedin.com/in/umer-munir-523854237" target="_blank" rel="noopener">in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+    <div class="about-text">
+      <p>I'm an iOS Developer with 2+ years of experience building and shipping production mobile apps using Swift, SwiftUI, and UIKit, with additional cross-platform experience in Flutter. I care about clean architecture, real-time data, and code that's still maintainable a year after I write it.</p>
+      <p>I've worked with international clients and cross-functional teams in Agile environments — from sprint planning through App Store delivery — integrating RESTful APIs, Firebase, and third-party SDKs, and building reliable local storage with Core Data, SQLite, and UserDefaults.</p>
+    </div>
+    <div class="stack-row">
+      <span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">UIKit</span>
+      <span class="chip">Flutter · Dart</span><span class="chip">Firebase</span><span class="chip">MVVM</span>
+      <span class="chip">REST APIs</span><span class="chip">Core Data</span><span class="chip">SQLite</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Experience</h2></div>
+
+    <div class="job">
+      <div class="job-date">Nov 2025 — Present</div>
+      <div>
+        <div class="job-title">iOS Developer</div>
+        <div class="job-co">DevStudio · Lahore, Pakistan</div>
+        <ul>
+          <li>Designing, developing, and deploying iOS applications using SwiftUI, UIKit, and Xcode, in line with Apple's Human Interface Guidelines.</li>
+          <li>Building reusable custom UI components for scalability and clean code practices.</li>
+          <li>Collaborating with international clients and cross-functional teams on wireframing and sprint-based delivery in Agile.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Mar 2023 — Oct 2025</div>
+      <div>
+        <div class="job-title">iOS / Flutter Developer</div>
+        <div class="job-co">Sixlogics (Venture DK) · Lahore, Pakistan</div>
+        <ul>
+          <li>Integrated RESTful APIs, Firebase, and third-party SDKs to deliver real-time authentication, push notifications, analytics, and in-app messaging.</li>
+          <li>Implemented Core Data, UserDefaults, and SQLite for reliable local storage, caching, and state management across app modules.</li>
+          <li>Optimized performance and responsiveness by profiling with Instruments, debugging crashes, and refactoring for maintainability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Projects</h2></div>
+    <div class="projects">
+
+      <div class="pcard">
+        <div class="pcard-icon" style="background:#FF7A50;">🎛️</div>
+        <h3>Fidget Widget</h3>
+        <p>Interactive, touch-responsive iOS widgets that make your screen feel alive — switch styles depending on your mood.</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Xcode</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-icon" style="background:#4C8DFF;">⚽️</div>
+        <h3>Score Mania</h3>
+        <p>Live sports app delivering real-time scores, commentary, player stats, news, and lineups across multiple sports.</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Firebase</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-icon" style="background:#3ECF8E;">🚚</div>
+        <h3>Adely</h3>
+        <p>Flutter logistics app with Driver, Dispatcher, and Customer roles — real-time tracking and ride assignment.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Skills</h2></div>
+    <div class="skill-cols">
+      <div>
+        <h4>Languages &amp; Frameworks</h4>
+        <ul>
+          <li>Swift, SwiftUI, UIKit</li>
+          <li>Dart (Flutter)</li>
+          <li>Firebase</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Architecture &amp; Practices</h4>
+        <ul>
+          <li>MVVM</li>
+          <li>RESTful API integration</li>
+          <li>Core Data, SQLite, UserDefaults</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li>Xcode, Instruments</li>
+          <li>Git, BitBucket, Jira</li>
+          <li>Adobe XD</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Education</h2></div>
+    <p class="edu"><b>Bachelor of Science, Information Technology</b><br>
+    University of the Punjab (PUCIT) · Nov 2017 — Jun 2021</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Contact</h2></div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:umermunir100@gmail.com">
+        <div class="k">Email</div>
+        <div class="v">umermunir100@gmail.com</div>
+      </a>
+      <a class="contact-card" href="tel:+923236698625">
+        <div class="k">Phone</div>
+        <div class="v">+92 323 6698625</div>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/umer-munir-523854237" target="_blank" rel="noopener">
+        <div class="k">LinkedIn</div>
+        <div class="v">/in/umer-munir-523854237</div>
+      </a>
+      <div class="contact-card">
+        <div class="k">Location</div>
+        <div class="v">Lahore, Pakistan</div>
+      </div>
+    </div>
+    <p class="foot-note">Muhammad Umer Munir — iOS Developer</p>
+  </div>
+</footer>
+
+</body>
+</html>
